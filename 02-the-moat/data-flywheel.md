@@ -1,68 +1,39 @@
-# Data Flywheel Map
+# Data Flywheel Map — Juniper Hollow
 
-> Score each loop 1-5. Your weakest loop is where competitors attack first.
-> The four loops below are the M2 starting point - adapt if your product has 2 or 6 loops instead of 4.
+Scope: RV park onboarding as it works today, not the Module 1 prototype or future features. Company names are aliases for the public repo.
 
 ## Flywheel Loops
 
-| Loop | What It Measures | Score 1 | Score 5 | Score |
-|------|------------------|---------|---------|-------|
-| **Correction** | Do users fix AI outputs? Is that signal captured and reused? | No capture | Automated retraining | __/5 |
-| **Preference** | Does the product learn individual / team preferences over time? | Stateless | Deep personalization | __/5 |
-| **Domain Context** | Does usage in one area improve quality in adjacent areas? | Siloed | Cross-domain transfer | __/5 |
-| **Network** | Does each new user / team make the product better for everyone? | Isolated | Strong network effects | __/5 |
+| Loop | Score | What we capture today | How it compounds today |
+| --- | --- | --- | --- |
+| Correction | 1/5 | The person handling imports reviews and corrects AI-suggested mappings. | Approved mappings are not reused; each import starts from scratch. |
+| Preference | 1/5 | Park-specific choices are handled manually during onboarding. | The importer does not remember and reapply those choices for the same park. |
+| Domain Context | 1/5 | Staff learn how to interpret export fields through repeated imports. | That knowledge stays with the team; the product does not carry it into other setup workflows. |
+| Network | 1/5 | No cross-park learning mechanism has been identified for onboarding. | Adding a park does not improve imports for other parks. Multi-park workflows are separate from the onboarding flywheel. |
 
-### Correction Loop - __/5
-**What you capture today:**
-**How it compounds:**
+**Total: 4/20.** All four loops tie; prioritize **Correction** because the import owner already reviews and fixes mappings, so there is an existing signal we can reuse.
 
-### Preference Loop - __/5
-**What you capture today:**
-**How it compounds:**
+**First fix:** For one common export format, save approved source-to-target field mappings and suggest them on the next matching import. Let the reviewer confirm or override them. Track manual corrections per import and time to a booking-ready setup.
 
-### Domain Context Loop - __/5
-**What you capture today:**
-**How it compounds:**
-
-### Network Loop - __/5
-**What you capture today:**
-**How it compounds:**
-
-**Total Flywheel Score: __/20**
-**Weakest Loop:**
-**Fix for weakest loop:**
-
----
+**Second improvement:** Let park owners save their own defaults, such as site-category names, and apply them on later imports for the same park. Keep park-specific preferences separate from shared format defaults.
 
 ## Encroachment Threat Assessment
 
-### 1. Platform Encroachment
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
+Impact estimates describe differentiation at risk for new parks that need to migrate. They are scenario estimates, not shares of total product value or revenue, and should not be added together.
 
-### 2. Vertical Competitor
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
-
-### 3. Adjacent Expansion
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
-
----
+| Vector | Attacker | What they could ship | Time to threat | Differentiation at risk |
+| --- | --- | --- | --- | --- |
+| Platform encroachment | Microsoft | An Excel Copilot workflow that maps messy exports to a standard schema. It makes basic mapping less distinctive but does not configure the park in the PMS. | 6 months (working estimate) | 10% |
+| Vertical competitor | Granite Loop | A self-serve importer for one common export format that reuses approved mappings so later migrations take less work. | About 3 months | About 40%. |
+| Adjacent expansion | Wix | Lightweight campground booking and inventory setup for operators already using it for their websites. This could appeal to parks that do not need a full PMS. | 12 months (working estimate) | 20% |
 
 ## 90-Day Encroachment Plan
 
-*Your partner played the Big Tech attacker. What was their plan to kill you?*
+**Simulated partner exercise.** This is a hypothetical competitor plan, not a claim about Granite Loop’s actual roadmap.
 
-**Attacker:**
-**Attack vector (target the weakest loop):**
-**Weeks 1-4 - what they ship:**
-**Weeks 5-8 - how they poach users:**
-**Weeks 9-12 - why users don't come back:**
-**Your defense:**
+- **Attacker:** Granite Loop.
+- **Weakest loop targeted:** Correction. We fix mappings during review, but those fixes do not improve the next import.
+- **Weeks 1–4 — what they ship:** Build a self-serve importer for one common export format. Preview sites, flag ambiguous fields, and save approved mappings for the next matching import.
+- **Weeks 5–8 — how they win parks:** Offer a no-commitment migration preview to parks already evaluating a switch. Show owners their mapped inventory before they decide and use pilot corrections to improve the defaults.
+- **Weeks 9–12 — why parks stay:** Help pilot parks go live with inventory and bookings. Once they are taking reservations, another switch means another migration and more staff training.
+- **Our defense:** Reuse approved mappings for one export format now, then help owners get from a messy export to a park ready to take bookings. Compete on simpler software, lower pricing, and the connection between the park website, bookings, and attribution. Measure time to booking-ready setup and the number of manual corrections.
