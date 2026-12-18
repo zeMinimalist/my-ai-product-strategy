@@ -11,7 +11,7 @@
 | The Margin · M3 | Committed; modeled estimates | [Cost curve](03-the-margin/cost-curve.md) |
 | The Contract · M4 | Committed; targets not measured | [Golden dataset and contract](04-the-contract/golden-dataset.md) |
 | The Guardrails · M5 | Committed; proposed pilot controls | [Compounding and governance](05-the-guardrails/compounding-system.md) |
-| The Pitch · M6 | In progress | [Evaluation, roadmap and pitch](06-the-pitch/roadmap.md) |
+| The Pitch · M6 | Complete; pilot proposed | [Evaluation, roadmap and pitch](06-the-pitch/roadmap.md) |
 
 ## The Bet (M1)
 
@@ -44,4 +44,7 @@
 
 ## The Pitch (M6)
 
-**In progress:** Evaluate M1–M5, map real backlog items to the three horizons, and draft the audience-specific funding ask. Seek a bounded pilot, not a broad rollout.
+- **Evaluation:** 3/5. The strategy supports a bounded validation pilot, not a rollout. Defensibility and impact at scale are the least proven areas.
+- **Roadmap:** Prepare one export format and its tests; validate usability, correction reuse, and actual delivery costs; explore more formats only after the first meets the gates.
+- **Decision requested:** CEO + Leadership approval for a proposed two-month pilot, capped at $15,000 including allocated staff time, with three part-time contributors and no new hires. Return with a go/no-go decision based on measured results.
+- **Artifacts:** [AI evaluation](06-the-pitch/roadmap.md#ai-evaluation) · [Roadmap](06-the-pitch/roadmap.md#roadmap) · [Board pitch](06-the-pitch/roadmap.md#board-pitch) · [M1 Baseline vs. Now](06-the-pitch/roadmap.md#m1-baseline-vs-now)
