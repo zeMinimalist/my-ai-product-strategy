@@ -1,102 +1,47 @@
-# My AI Product Strategy
+# Juniper Hollow — Living AI Product Strategy
 
-> A living strategy built across 6 sessions. Each module adds one component. By Module 6, this repo IS your strategy — version-controlled, board-ready, portable.
-
----
+> Pilot an AI-assisted importer for one RV park site-inventory CSV format. Help operators reach a correctly mapped preview without staff help, while keeping live writes behind deterministic validation and explicit operator approval.
 
 ## Strategy at a Glance
 
-| Component | Module | Status | Key Artifact |
-|-----------|--------|--------|-------------|
-| **The Bet** | M1 | [ ] | `01-the-bet/` |
-| **The Moat** | M2 | [ ] | `02-the-moat/` |
-| **The Margin** | M3 | [ ] | `03-the-margin/` |
-| **The Contract** | M4 | [ ] | `04-the-contract/` |
-| **The Guardrails** | M5 | [ ] | `05-the-guardrails/` |
-| **The Pitch** | M6 | [ ] | `06-the-pitch/` |
-
----
+| Component | Status | Key artifacts |
+| --- | --- | --- |
+| The Bet · M1 | Committed; pilot unvalidated | [Diagnostic](01-the-bet/diagnostic.md) · [Prototype](01-the-bet/prototype.md) |
+| The Moat · M2 | Committed; no compounding loop active | [Flywheel](02-the-moat/data-flywheel.md) · [Kill switch](02-the-moat/kill-switch.md) |
+| The Margin · M3 | Committed; modeled estimates | [Cost curve](03-the-margin/cost-curve.md) |
+| The Contract · M4 | Committed; targets not measured | [Golden dataset and contract](04-the-contract/golden-dataset.md) |
+| The Guardrails · M5 | Committed; proposed pilot controls | [Compounding and governance](05-the-guardrails/compounding-system.md) |
+| The Pitch · M6 | In progress | [Evaluation, roadmap and pitch](06-the-pitch/roadmap.md) |
 
 ## The Bet (M1)
 
-**What we're building, for whom, why now.**
-
-- **Product:**
-- **AI Value Archetype:**
-- **Vulnerability Scores:** Moat __/5 · Data __/5 · Platform __/5
-- **Top Risk:**
-- **Confidence:** H / M / L
-- **Prototype:** [link]
-- **Kill Criteria:**
-
-→ Details: [`01-the-bet/`](01-the-bet/)
-
----
+- **Product:** Juniper Hollow connects RV park websites, bookings, and park management. The proposal is a mapping copilot, not an autonomous importer.
+- **Vulnerability:** Contextual moat 3/5, data advantage 1/5, platform exposure 2/5. Overall confidence: medium. Competitors may match basic mapping before Juniper Hollow learns from corrections.
+- **Test:** Five RV park owners use representative, anonymized exports. After one improvement, stop this version if fewer than four reach a correctly mapped preview within 10 minutes without staff help. An incorrect site number, site type, or hookup mapping fails the attempt.
 
 ## The Moat (M2)
 
-**Why this won't get copied in 6 months.**
-
-- **Data Flywheel Score:** __/20
-- **Weakest Loop:**
-- **Competitive Position:** [describe axes + placement]
-- **Encroachment Defense:**
-- **Vendor Portability:** Ready / Partial / Locked
-
-→ Details: [`02-the-moat/`](02-the-moat/)
-
----
+- **Flywheel:** 4/20 today. Staff correct errors, but verified mappings aren't reused. Start with versioned, format-specific suggestions and regression tests. Track corrections per completed import and time to a booking-ready setup separately.
+- **Threat and response:** A vertical competitor can copy the mapping UI. A harder-to-copy advantage would combine verified import knowledge with integrated booking and website workflows, attribution, and support. That is a hypothesis, not a proven moat.
+- **Portability:** Partial. A fallback outside Notion appears feasible but has not been demonstrated within 48 hours. Rehearse it with portable instructions and anonymized fixtures.
 
 ## The Margin (M3)
 
-**Will this make money or bleed it?**
-
-- **Gross Margin (current):**
-- **Gross Margin (AI-adjusted):**
-- **Pricing Model:**
-- **Cascading Strategy:**
-- **Break-even at:**
-
-→ Details: [`03-the-margin/`](03-the-margin/)
-
----
+- **Pricing:** $3 per short-term reservation or $3 per month per long-term reservation. Standard import is bundled; a $250 one-time fee for complex migration is a pricing test, not an established price.
+- **Model:** $909 for a full month of bookings at a modeled 150-site park. Planning assumptions include 40% occupancy, $50/hour staff cost, 60 → 10 staff minutes per standard import, and 20 model calls at $0.05 blended per call ($1 per import). The planned call mix is 60% small, 20% mid, and 20% frontier.
+- **Stress test:** Modeled gross margin moves from 83.5% to 88.0%, or 87.8% at 3× inference cost. This is a partial comparison that omits hosting and transaction costs, not actual company gross margin. Measure staff minutes and first-month booking revenue in the pilot.
 
 ## The Contract (M4)
 
-**Why users will trust a probabilistic system.**
-
-- **Reliability Target:**
-- **Golden Dataset:** __ rows, __ adversarial
-- **Confidence UX:** [approach]
-- **HITL Architecture:**
-- **Failure Mode Coverage:**
-
-→ Details: [`04-the-contract/`](04-the-contract/)
-
----
+- **Release gate:** Pass all 10 golden cases, including three adversarial cases, before prompt or model changes ship. Pilot targets: ≥95% correct sampled field decisions, zero invented critical values, and ≤10s p95 preview latency for supported CSVs up to 200 site rows.
+- **User control:** Show source evidence in preview, route ambiguity to the operator, and never let high confidence or approval bypass validation. Only the import service writes approved, validated rows.
 
 ## The Guardrails (M5)
 
-**What breaks when this scales — and what compounds.**
-
-- **Compounding System:** [describe feedback loops]
-- **Governance Posture:** [approach]
-- **Shadow AI Status:** __ tools found, __ triaged
-- **Agent Boundaries:**
-- **Regulatory Exposure:**
-
-→ Details: [`05-the-guardrails/`](05-the-guardrails/)
-
----
+- **Compounding:** 0 of 3 loops compound today. Give Product ownership of correction triage and Engineering ownership of versioned rules and regression tests. Keep park-specific corrections park-scoped.
+- **Governance:** Six autonomy boundaries, six escalation triggers, and three audit checkpoints (pre-release, weekly, monthly). No autonomous agent, guest or payment processing, or claims of booking readiness. Regulatory and vendor-data checks are pre-pilot work.
+- **Shadow AI audit:** Zero confirmed customer workarounds, five hypotheses, and unknown frequency and spend. Validate through onboarding walkthroughs and support follow-ups before making roadmap commitments.
 
 ## The Pitch (M6)
 
-**How you get this funded, shipped, and adopted.**
-
-- **Horizon 1 (Now):**
-- **Horizon 2 (Next):**
-- **Horizon 3 (Bet):**
-- **Board Narrative:** [1-sentence thesis]
-- **Key Metric:**
-
-→ Details: [`06-the-pitch/`](06-the-pitch/)
+**In progress:** Evaluate M1–M5, map real backlog items to the three horizons, and draft the audience-specific funding ask. Seek a bounded pilot, not a broad rollout.
