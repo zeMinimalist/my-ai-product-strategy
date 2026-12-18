@@ -86,4 +86,12 @@ Approve **up to $15,000 in total pilot budget, including allocated staff time, o
 
 ## M1 Baseline vs. Now
 
-Pending final reflection.
+**M1 baseline** ([Prototype bet](../01-the-bet/prototype.md#the-bet-in-one-sentence))
+
+> Juniper Hollow can reduce staff-assisted onboarding by helping RV park owners turn an exported site list into a correctly mapped park setup on their own, without waiting for staff to interpret the file.
+
+**Now — my three-sentence answer to the CEO**
+
+Our AI strategy is to help RV park operators import site inventory without waiting on staff, starting with one CSV format and a preview that an operator must approve before validated rows are written. We’ll test whether the pilot reduces staff time from 60 to 10 minutes per standard import and whether verified mapping corrections make later imports easier without increasing validation misses. We’ll stop this version if, after one improvement round, fewer than four of five operators reach a correctly mapped preview in ten minutes unaided, and we’ll only consider expansion once we have measured evidence on cost and reliability.
+
+**What changed:** M1 described a promising feature; M6 defines a bounded investment with a learning loop, safety gates, and a decision about whether to proceed.
